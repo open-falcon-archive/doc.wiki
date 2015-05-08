@@ -38,7 +38,8 @@ cd $WORKSPACE/agent/
 mv cfg.example.json cfg.json
 
 vim cfg.json
-修改 transfer这个配置项的addr为：127.0.0.1:8433 (改地址为transfer组件的监听地址)
+- 修改 transfer这个配置项的enabled为 true，表示开启向transfer发送数据的功能
+- 修改 transfer这个配置项的addr为：127.0.0.1:8433 (改地址为transfer组件的监听地址)
 
 # 默认情况下（所有组件都在同一台服务器上），保持cfg.json不变即可
 # cfg.json中的各配置项，可以参考 https://github.com/open-falcon/agent/blob/master/README.md
