@@ -85,7 +85,7 @@ cp config.py local_config.py
 # 4. UIC_ADDRESS有两个，internal配置为UIC的内网地址，portal通常是和UIC在一个网段的，内网地址相互访问速度快。external是终端用户可以访问的UIC地址
 # 5. UIC_TOKEN先留空
 # 6. 其他配置可以使用默认的
-# 9. 按照README中所述安装依赖库，启动即可
+# 7. 按照README中所述安装依赖库，启动即可
 ```
 
 # HBS（Heartbeat Server）
