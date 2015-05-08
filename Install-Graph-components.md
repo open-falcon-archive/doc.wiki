@@ -37,8 +37,8 @@ mv cfg.example.json cfg.json
 cd $WORKSPACE/agent/
 mv cfg.example.json cfg.json
 
-# vim cfg.json
-# 修改 transfer这个配置项的addr为：127.0.0.1:8433 
+vim cfg.json
+修改 transfer这个配置项的addr为：127.0.0.1:8433 (改地址为transfer组件的监听地址)
 
 # 默认情况下（所有组件都在同一台服务器上），保持cfg.json不变即可
 # cfg.json中的各配置项，可以参考 https://github.com/open-falcon/agent/blob/master/README.md
@@ -125,11 +125,14 @@ virtualenv ./env
 
 	./control stop
 
+
 **screenshots**
 
 **首页**
 
 ![Homepage](https://raw.githubusercontent.com/open-falcon/doc/master/screenshots/falcon-homepage.png)
+
+*在dashboard首页的endpoint字段中，搜索你的机器名，不出意外就可以看到上报的数据了*
 
 **Screen**
 
