@@ -59,6 +59,60 @@ canRegister = true
 token =
 ```
 
+# portal
 
+portal是用于配置报警策略的地方，安装方法见README，配置说明如下：
 
-# portal/hbs/judge/alarm
+```bash
+cd frame
+cp config.py local_config.py
+# vi local_config.py
+# 1. 删除最后的4行import语句
+# 2. 修改DB配置
+# 3. SECRET_KEY设置为一个随机字符串
+# 4. UIC_ADDRESS有两个，internal配置为UIC的内网地址，portal通常是和UIC在一个网段的，内网地址相互访问速度快。external是终端用户可以访问的UIC地址
+# 5. UIC_TOKEN先留空
+# 6. 其他配置可以使用默认的
+# 9. 按照README中所述安装依赖库，启动即可
+```
+
+# HBS（Heartbeat Server）
+心跳服务器，只依赖Portal的DB
+
+```bash
+cd $WORKSPACE/hbs/
+mv cfg.example.json cfg.json
+# vi cfg.json 把数据库配置配置为portal的db
+./control start
+```
+
+# judge
+报警判断模块，judge依赖于HBS，所以得先搭建HBS
+
+```bash
+cd $WORKSPACE/judge/
+mv cfg.example.json cfg.json
+# vi cfg.json
+# remain: 这个配置指定了judge内存中针对某个数据存多少个点，比如host01这个机器的cpu.idle的值在内存中最多存多少个，
+# 配置报警的时候比如all(#3)，这个#后面的数字不能超过remain-1
+# hbs: 配置为hbs的地址，interval默认是60s，表示每隔60s从hbs拉取一次策略
+# alarm: 报警event写入alarm中配置的redis，minInterval表示连续两个报警之间至少相隔的秒数，维持默认即可
+./control start
+```
+
+# alarm
+alarm模块是处理报警event的，judge产生的报警event写入redis，alarm从redis读取，这个模块被业务搞得很糟乱，各个公司可以根据自己公司的需求重写
+
+```bash
+cd $WORKSPACE/alarm/
+mv cfg.example.json cfg.json
+# vi cfg.json
+# 把redis配置成与judge同一个
+# links这个模块咱们之前没有提到，下面讲解如何部署，这个模块是报警合并做的
+# links模块不部署也没关系，需要把lowQueues中的几个配置挪到highQueues中，因为报警合并只针对低级别的报警
+./control start
+```
+
+# links
+
+alarm做了报警合并之后，合并后多条报警写入links，links生成一个url，alarm将这个url发给用户，安装方法参考README和portal
