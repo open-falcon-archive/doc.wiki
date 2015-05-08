@@ -1,3 +1,15 @@
+# 环境准备
+
+请参考 [环境准备](https://github.com/open-falcon/doc/wiki/%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)
+
+同时：
+
+```bash
+export HOME=/home/work
+export WORKSPACE=$HOME/open-falcon
+mkdir -p $WORKSPACE
+```
+
 # mail-provider & sms-provider
 
 监控系统产生报警事件之后需要发送报警邮件或者报警短信，各个公司可能有自己的邮件服务器，有自己的邮件发送方法；有自己的短信通道，有自己的短信发送方法。falcon为了适配各个公司，在接入方案上做了一个规范，需要各公司提供http的短信和邮件发送接口。
