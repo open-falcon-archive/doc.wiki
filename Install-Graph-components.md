@@ -41,7 +41,7 @@ transfer默认监听在:8433端口上，agent会通过jsonrpc的方式来push数
 
 ```bash
 cd $WORKSPACE/transfer/
-mv cfg.json.example cfg.json
+mv cfg.example.json cfg.json
 
 # 默认情况下（所有组件都在同一台服务器上），保持cfg.json不变即可
 # cfg.json中的各配置项，可以参考 https://github.com/open-falcon/transfer/blob/master/README.md
@@ -60,7 +60,7 @@ mv cfg.json.example cfg.json
 
 ```bash
 cd $WORKSPACE/agent/
-mv cfg.json.example cfg.json
+mv cfg.example.json cfg.json
 
 # 默认情况下（所有组件都在同一台服务器上），保持cfg.json不变即可
 # cfg.json中的各配置项，可以参考 https://github.com/open-falcon/agent/blob/master/README.md
@@ -78,7 +78,7 @@ graph组件是存储绘图数据、历史数据的组件。transfer会把接收�
 
 ```bash
 cd $WORKSPACE/graph/
-mv cfg.json.example cfg.json
+mv cfg.example.json cfg.json
 
 # 默认情况下（所有组件都在同一台服务器上），保持cfg.json不变即可
 # cfg.json中的各配置项，可以参考 https://github.com/open-falcon/graph/blob/master/README.md
@@ -95,7 +95,7 @@ query组件，绘图数据的查询接口，query组件收到用户的查询请�
 
 ```bash
 cd $WORKSPACE/query/
-mv cfg.json.example cfg.json
+mv cfg.example.json cfg.json
 
 touch graph_backends.txt
 echo "graph-00 127.0.0.1:6070" > graph_backends.txt
