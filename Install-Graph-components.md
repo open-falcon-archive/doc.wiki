@@ -130,8 +130,8 @@ virtualenv ./env
 
 **Screen**
 
-![Screen](https://raw.githubusercontent.com/open-falcon/doc/master/screenshots/falcon-screen.jpg)
+![Screen](https://raw.githubusercontent.com/open-falcon/doc/master/screenshots/falcon-screen.png)
 
 **大图**
 
-![Big chart](https://raw.githubusercontent.com/open-falcon/doc/master/screenshots/falcon-big-chart.jpg)
+![Big chart](https://raw.githubusercontent.com/open-falcon/doc/master/screenshots/falcon-big-chart.png)
