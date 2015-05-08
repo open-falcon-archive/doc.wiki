@@ -1,40 +1,15 @@
 # 环境准备
 
+请参考 [环境准备](https://github.com/open-falcon/doc/wiki/%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)
 
-## 安装MySQL
-	yum install -y mysql-server
+同时：
 
-## 初始化MySQL表结构
 ```bash
 export HOME=/home/work
 export WORKSPACE=$HOME/open-falcon
 mkdir -p $WORKSPACE
-cd $WORKSPACE
-
-git clone https://github.com/open-falcon/scripts.git     
-cd ./scripts/
-mysql -h localhost -u root -p < db_schema/graph-db-schema.sql
-mysql -h localhost -u root -p < db_schema/dashboard-db-schema.sql
 ```
 
-## 下载编译好的组件
-```bash
-DOWNLOAD="https://xxxx"
-cd $WORKSPACE
-
-mkdir ./tmp
-#下载
-wget $DOWNLOAD -O open-falcon-latest.tar.gz
-
-#解压
-tar -zxf open-falcon-latest.tar.gz -C ./tmp/
-for x in `find ./tmp/ -name "*.tar.gz"`;do \
-	app=`echo $x|cut -d '-' -f2`; \
-	mkdir -p $app; \
-	tar -zxf $x -C $app; \
-done
-```
- 
 ## Transfer
 
 transfer默认监听在:8433端口上，agent会通过jsonrpc的方式来push数据上来。
