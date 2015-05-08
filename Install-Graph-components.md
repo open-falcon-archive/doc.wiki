@@ -121,3 +121,17 @@ virtualenv ./env
 **停止**
 
 	./control stop
+
+**screenshots**
+
+**首页**
+
+![Homepage](https://raw.githubusercontent.com/open-falcon/doc/master/screenshots/falcon-homepage.png)
+
+**Screen**
+
+![Screen](https://raw.githubusercontent.com/open-falcon/doc/master/screenshots/falcon-screen.jpg)
+
+**大图**
+
+![Big chart](https://raw.githubusercontent.com/open-falcon/doc/master/screenshots/falcon-big-chart.jpg)
