@@ -54,6 +54,25 @@ each(metric=latency endpoint=host1)
 
 公司才一万台机器，嗯，这酸爽……
 
-tag，实际是一种分组方式，如果数据push的时候无法声明自己的分类，那我们就要在上层手工对数据做分组了。这，也就是HostGroup的设计出发点。
+tag，实际是一种分组方式，如果数据push的时候无法声明自己的分类，那我们就要**在上层手工对数据做分组**了。这，也就是HostGroup的设计出发点。
 
-比如我们把falcon这个项目用到的所有机器放到一个HostGroup中，然后为这个HostGroup绑定一个策略模板，下面的所有机器就都生效了。比如上面举的cpu.idle的例子，因为endpoint是hostname，那就可以根据hostname找到HostGroup，再根据HostGroup找到绑定的策略。
+比如我们把falcon这个项目用到的所有机器放到一个HostGroup（名称姑且叫sa.dev.falcon，名称中包含部门、团队信息，最佳实践）中，然后为sa.dev.falcon绑定一个策略模板，下面的所有机器就都生效了，扩容的时候增加的机器塞到sa.dev.falcon，也就自动生效了监控，机器下线直接从该组删掉即可。
+
+总结，HostGroup实际是对endpoint的一种分组。
+
+想象一下一条数据push上来了，我们应该怎么判断这条数据是否应该报警呢？那我们要做的就是找到这条数据关联的Expression和Strategy，Expression比较好说，无非就是看配置的expression中的tag是否是当前push上来的数据的子集；Strategy呢？push上来的数据有endpoint，我们可以看这个endpoint是否属于某几个HostGroup，HostGroup又是跟Template绑定的，Template下就是一堆Strategy，顺藤摸瓜：）
+
+--忧伤的分割线--
+
+但是，HostGroup是一个扁平结构，使用起来可能不是那么方便，举个例子。
+
+- 1. 我们可以把公司所有机器放到一个分组，配置硬件监控，比如磁盘坏，收到报警之后直接发送到系统组
+- 2. A同学和B同学共同管理了3个项目（包括falcon项目），可以把这三个项目的机器放到一个分组，配置机器负载监控，模板名称姑且叫sa.dev.common，配置一下cpu.idle、df.bytes.free.percent之类的，报警发给A、B两个同学
+- 3. falcon这个项目的磁盘io压力比较高，比其他两个项目io压力高，这是正常情况，比如平时我们配置disk.io.util大于40就报警，但是falcon的机器io压力大于80才需要报警，于是，我们需要创建一个新模板继承自sa.dev.common，然后绑定到falcon上，以此覆盖父模板的配置，提供不同的报警阈值
+- 4. falcon中有个judge组件，监听在6080端口，我们需要把judge的所有机器放到一个HostGroup，为其配置端口监控
+
+OK，问题来了，如果judge扩容5台机器，这5台机器就要分别加到上面四个分组里！
+
+略麻烦哈~所以我们内部使用falcon实际是配合机器管理系统的，机器管理对机器的管理组织方式是一棵树，机器加到叶子节点，上层节点也就同样拥有了这个机器。
+
+所以，大家在用falcon的时候，规模如果比较小，就用扁平化的HostGroup即可。如果规模比较大，可能就需要做个二次开发，与内部机器管理系统结合了。如果你们内部没有机器管理，我们过段时间可能会提供一个树状机器管理系统，敬请期待。
