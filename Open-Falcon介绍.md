@@ -175,14 +175,15 @@ c.RRA("MIN", 0.5, 720, 730)
 
 对于原始数据，transfer会打一份到hbase，也可以直接使用opentsdb，transfer支持往opentsdb写入数据。
 
-# Committers
-
-  
-- laiwei:  https://github.com/laiwei     来炜没睡醒@微博 / hellolaiwei@微信
-- 秦晓辉: https://github.com/ulricqin  Ulricqin@微博 cnperl@微信
-
 # Contributors
-- QQ群：373249123
+
+- 小米运维部: 博客 http://noops.me
+- laiwei: https://github.com/laiwei 来炜没睡醒@微博 / hellolaiwei@微信
+- 秦晓辉: http://ulricqin.com/ UlricQin@微博 UlricQin@Twitter
+- yubo: https://github.com/yubo x80386@微信
+- 聂安: https://github.com/niean
+- QQ群：373249123 
+
 
 # TODO
 
