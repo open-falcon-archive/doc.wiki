@@ -12,11 +12,11 @@
     "value": 12.34,
     "timestamp": `date +%s`,
     "step": 60,
-    "type": "GAUGE"
+    "counterType": "GAUGE"
 }
 ```
 
-metric即监控指标的名称，比如disk.io.util、load.1min、df.bytes.free.percent；endpoint是这个监控指标所依附的实体，比如cpu.idle，是谁的cpu.idle？显然是所在机器的cpu.idle，所以对于agent采集的机器负载信息而言，endpoint就是机器名；tags待会再说；value就是这个监控指标的值喽；timestamp是时间戳，单位是秒；step是rrdtool中的概念，Falcon后端存储用的rrdtool，我们需要告诉rrdtool这个数据多长时间push上来一次，step就是干这个事的；type也是rrdtool中的概念，即dsType，DataSourceType，目前Falcon支持两种类型：GAUGE、COUNTER。
+metric即监控指标的名称，比如disk.io.util、load.1min、df.bytes.free.percent；endpoint是这个监控指标所依附的实体，比如cpu.idle，是谁的cpu.idle？显然是所在机器的cpu.idle，所以对于agent采集的机器负载信息而言，endpoint就是机器名；tags待会再说；value就是这个监控指标的值喽；timestamp是时间戳，单位是秒；step是rrdtool中的概念，Falcon后端存储用的rrdtool，我们需要告诉rrdtool这个数据多长时间push上来一次，step就是干这个事的；counterType也是rrdtool中的概念，目前Falcon支持两种类型：GAUGE、COUNTER。
 
 tags没有给大家解释，这是重点，为了便于理解，我再举个例子，某个方法调用的latency：
 
@@ -28,7 +28,7 @@ tags没有给大家解释，这是重点，为了便于理解，我再举个例�
     "value": 12.34,
     "timestamp": `date +%s`,
     "step": 60,
-    "type": "GAUGE"
+    "counterType": "GAUGE"
 }
 ```
 
