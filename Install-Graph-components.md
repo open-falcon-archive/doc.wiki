@@ -101,7 +101,7 @@ cd $WORKSPACE/dashboard/
 virtualenv ./env
 
 ./env/bin/pip install -r pip_requirements.txt
-./env/bin/easy_install mysql-python
+./env/bin/pip mysql-python
 
 
 ```
