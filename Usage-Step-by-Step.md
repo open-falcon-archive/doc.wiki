@@ -65,3 +65,7 @@ portal最上面有个Templates链接，这就是策略模板管理的入口。�
 策略表达式，即expression，具体可以参考[HostGroup与Tags设计理念](https://github.com/open-falcon/doc/wiki/HostGroup-Design-and-Tags-Usage)，这里只是举个例子：
 
 ![expression](http://7xiumq.com1.z0.glb.clouddn.com/img-expression.png)
+
+上例中的配置传达出的意思是：falcon-judge这个模块的所有实例，如果qps连续3次大于1000，就报警给falcon这个报警组。
+
+expression无需绑定到HostGroup，enjoy it
