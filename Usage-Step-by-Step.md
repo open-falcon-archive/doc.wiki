@@ -59,3 +59,9 @@ portal最上面有个Templates链接，这就是策略模板管理的入口。�
 附：sa.dev.falcon.common的配置样例
 
 ![strategies](http://7xiumq.com1.z0.glb.clouddn.com/img-strategy.png)
+
+# 如何配置策略表达式
+
+策略表达式，即expression，具体可以参考[HostGroup与Tags设计理念](https://github.com/open-falcon/doc/wiki/HostGroup-Design-and-Tags-Usage)，这里只是举个例子：
+
+![expression](http://7xiumq.com1.z0.glb.clouddn.com/img-expression.png)
