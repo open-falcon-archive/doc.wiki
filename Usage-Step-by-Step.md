@@ -60,6 +60,8 @@ portal最上面有个Templates链接，这就是策略模板管理的入口。�
 
 ![strategies](http://7xiumq.com1.z0.glb.clouddn.com/img-strategy.png)
 
+大家可能不知道各个指标分别叫什么，自己push的数据肯定知道自己的metric了，agent push的数据可以参考：https://github.com/open-falcon/agent/tree/master/funcs 
+
 # 如何配置策略表达式
 
 策略表达式，即expression，具体可以参考[HostGroup与Tags设计理念](https://github.com/open-falcon/doc/wiki/HostGroup-Design-and-Tags-Usage)，这里只是举个例子：
