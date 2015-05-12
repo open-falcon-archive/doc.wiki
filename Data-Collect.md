@@ -17,7 +17,7 @@
 
 **硬件信息**
 
-硬件信息的采集脚本由系统组同学提供，作为plugin依托于agent运行，plugin机制介绍请看[这里](https://github.com/open-falcon/doc/wiki/Plugin%E6%9C%BA%E5%88%B6)。
+硬件信息的采集脚本由系统组同学提供，作为plugin依托于agent运行，plugin机制介绍请看[这里](https://github.com/open-falcon/doc/wiki/Plugin)。
 
 **服务监控数据**
 
@@ -30,5 +30,4 @@ curl -X POST -d '[{"metric": "qps", "endpoint": "open-falcon-graph01.bj", "times
 **各种开源软件的监控指标**
 
 这都是大用户，比如DBA自己写一些采集脚本，连到各个MySQL实例上去采集数据，完事直接调用server端的jsonrpc汇报数据，一分钟一次，每次甚至push几十万条数据。
-
 
