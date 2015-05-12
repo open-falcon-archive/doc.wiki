@@ -7,7 +7,7 @@
 - 服务监控数据，比如某个接口每分钟调用的次数，latency等等
 - 数据库、HBase、Redis、Openstack等开源软件的监控指标
 
-要采集的数据还挺多哩，监控系统的开发人员不是神，没法搞定所有数据，比如MySQL，DBA最懂，他知道应该采集哪些指标，监控只要提供一个数据push的接口即可，大家共建。想知道push给Server的数据长啥样？可以参考[HostGroup设计出发点](https://github.com/open-falcon/doc/wiki/HostGroup%E8%AE%BE%E8%AE%A1%E5%87%BA%E5%8F%91%E7%82%B9)中提到的两条json数据
+要采集的数据还挺多哩，监控系统的开发人员不是神，没法搞定所有数据，比如MySQL，DBA最懂，他知道应该采集哪些指标，监控只要提供一个数据push的接口即可，大家共建。想知道push给Server的数据长啥样？可以参考[HostGroup设计出发点](https://github.com/open-falcon/doc/wiki/HostGroup-Design-and-Tags-Usage)中提到的两条json数据
 
 上面四个方面比较有代表性，咱们挨个阐述。
 
