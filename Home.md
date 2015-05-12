@@ -10,6 +10,9 @@ Open-Falcon，整体可以分为两部分，即绘图组件、告警组件。其
 - [安装绘图组件](https://github.com/open-falcon/doc/wiki/Install-Graph-components)
 - [安装告警组件](https://github.com/open-falcon/doc/wiki/Install-Judge-components)
 
+## 数据采集
+
+[监控系统的几个数据来源](https://github.com/open-falcon/doc/wiki/Data-Collect)
 
 ## FAQ
 
