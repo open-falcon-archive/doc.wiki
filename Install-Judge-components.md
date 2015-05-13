@@ -77,15 +77,13 @@ portal是用于配置报警策略的地方，安装方法见README，配置说�
 
 ```bash
 cd frame
-cp config.py local_config.py
-# vi local_config.py
-# 1. 删除最后的4行import语句
-# 2. 修改DB配置
-# 3. SECRET_KEY设置为一个随机字符串
-# 4. UIC_ADDRESS有两个，internal配置为UIC的内网地址，portal通常是和UIC在一个网段的，内网地址相互访问速度快。external是终端用户可以访问的UIC地址
-# 5. UIC_TOKEN先留空
-# 6. 其他配置可以使用默认的
-# 7. 按照README中所述安装依赖库，启动即可
+# vi config.py
+# 1. 修改DB配置
+# 2. SECRET_KEY设置为一个随机字符串
+# 3. UIC_ADDRESS有两个，internal配置为UIC的内网地址，portal通常是和UIC在一个网段的，内网地址相互访问速度快。external是终端用户通过浏览器访问的UIC地址
+# 4. UIC_TOKEN先留空
+# 5. 其他配置可以使用默认的
+# 6. 按照README中所述安装依赖库，启动即可
 ```
 
 # HBS（Heartbeat Server）
