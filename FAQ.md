@@ -25,4 +25,6 @@ except Exception, e:
 tomcat的配置文件主要是conf目录下的server.xml，主要关注三个地方，一个是端口，一个URIEncoding，一个是uic的web目录路径，给个例子：
 ![uic-tomcat](http://7xiumq.com1.z0.glb.clouddn.com/img-tomcat.png)
 
+例子中的docBase是`/home/work/uic/uic/web`，怎么有两层uic？因为我线上是这样放置的：`/home/work`下`mkdir uic`，然后在`/home/work/uic`下放置了jdk、tomcat、uic源码，uic的源码中才有web目录，所以我的配置中有两层uic
+
 # 使用相关
