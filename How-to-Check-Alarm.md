@@ -17,7 +17,7 @@ agent会把数据push给transfer模块，检查transfer的log，transfer的log�
 judge提供了一个debug接口查看数据是否在内存中，比如我们看open-falcon-query01.bj这个机器的cpu.idle是否经过transfer的转发进入了judge的内存，可以：
 
 ```
-url 127.0.0.1:6081/history/open-falcon-query01.bj/cpu.idle
+curl 127.0.0.1:6081/history/open-falcon-query01.bj/cpu.idle
 ```
 
 judge判断报警之后会把报警event写入redis，检查redis是否启动了
