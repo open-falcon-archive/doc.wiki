@@ -32,6 +32,8 @@ alarm中配置的redis要和judge中配置的redis是一个地址，sender也是
 
 如果一切正常，alarm和sender的log中都可以看到报警信息
 
+alarm的配置中有几个api配置，都是xxx.example.com的，那只是个例子，需要改成各个模块自己的实际地址
+
 **5. portal**
 
 检查Template和HostGroup是否绑定了，这个经常容易忘记
