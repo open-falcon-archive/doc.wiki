@@ -136,4 +136,4 @@ mv cfg.example.json cfg.json
 ```
 
 # links
-links用于展示报警合并后的信息。links安装过程，请移步至: [Install-links](https://github.com/open-falcon/doc/wiki/Install-links.md)
+links用于展示报警合并后的信息。links安装过程，请移步至: [Install-links](https://github.com/open-falcon/doc/wiki/Install-links)
