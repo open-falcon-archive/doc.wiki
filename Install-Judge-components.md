@@ -27,7 +27,7 @@ falcon将这样调用该接口：
 
 ```bash
 url=您公司提供的http短信接口
-curl -X POST $url -d "content=xxx&tos=18611112222,18611112223"
+curl -X POST $url -d "content=xxx&tos=18611112222;18611112223"
 ```
 
 邮件发送http接口：
@@ -44,7 +44,7 @@ falcon将这样调用该接口：
 
 ```bash
 url=您公司提供的http邮件接口
-curl -X POST $url -d "content=xxx&tos=ulric.qin@gmail.com,user@example.com&subject=xxx"
+curl -X POST $url -d "content=xxx&tos=ulric.qin@gmail.com;user@example.com&subject=xxx"
 ```
 
 # sender
