@@ -136,5 +136,4 @@ mv cfg.example.json cfg.json
 ```
 
 # links
-
-alarm做了报警合并之后，合并后多条报警写入links，links生成一个url，alarm将这个url发给用户，安装方法参考README和portal
+links用于展示报警合并后的信息。links安装过程，请移步至: [Install-links](https://github.com/open-falcon/doc/wiki/Install-links.md)
