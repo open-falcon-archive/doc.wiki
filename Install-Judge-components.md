@@ -51,7 +51,19 @@ mv cfg.example.json cfg.json
 # UIC
 UIC维护了人员联系信息，并且对人做了分组，每个分组我们称为一个Team。报警接收人都是配置为UIC中的team，不能配置为单个人，因为人员离职不好处理。更不能在报警策略中直接配置为手机号、邮箱，因为变更起来麻烦。我们在UIC统一维护这些信息，以后修改手机号、修改邮箱、修改组内的人，就有了一个维护中心了。
 
-之前写过一篇文章介绍如何安装的，请移步：http://ulricqin.com/project/uic/
+之前写过一篇文章介绍如何安装的，请移步：http://ulricqin.com/project/uic/ 如果觉得文章中所述方式太麻烦，我已经编译打包好了一个tomcat和uic，可以这么安装：
+
+```bash
+# JDK安装、JAVA_HOME设置还是必不可少的，这个要自己搞定
+cd /home/work/open-falcon/tarball
+wget http://7xiumq.com1.z0.glb.clouddn.com/open-uic-tomcat.tar.gz
+mkdir ../uic-tomcat
+tar zxf open-uic-tomcat.tar.gz -C ../uic-tomcat
+cd ../uic-tomcat
+# 修改配置文件：webapps/ROOT/WEB-INF/config.txt
+cd bin
+./startup.sh
+```
 
 配置文件详解：
 
