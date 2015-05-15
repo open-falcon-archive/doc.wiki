@@ -38,9 +38,9 @@ links组件的作用：当多个告警被合并为一条告警信息时，短信
 
 ### init database and config
 
-   //database schema: https://github.com/open-falcon/scripts/blob/master/db_schema/links-db-schema.sql
-   //database config: ./frame/config.py
-   //初始化Links的数据，也可以参考 [环境准备](https://github.com/open-falcon/doc/wiki/%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)有关Links的部分
+    - database schema: https://github.com/open-falcon/scripts/blob/master/db_schema/links-db-schema.sql
+    - database config: ./frame/config.py
+    - 初始化Links的数据，也可以参考 [环境准备](https://github.com/open-falcon/doc/wiki/%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87)有关Links的部分
 
 
 ### start
