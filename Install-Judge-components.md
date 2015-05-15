@@ -130,10 +130,9 @@ cd $WORKSPACE/alarm/
 mv cfg.example.json cfg.json
 # vi cfg.json
 # 把redis配置成与judge同一个
-# links这个模块咱们之前没有提到，下面讲解如何部署，这个模块是报警合并做的
-# links模块不部署也没关系，需要把lowQueues中的几个配置挪到highQueues中，因为报警合并只针对低级别的报警
+
 ./control start
 ```
 
-# links
-links用于展示报警合并后的信息。有安装links需求的用户，请移步至: [Install-links](https://github.com/open-falcon/doc/wiki/Install-links)
+# 告警合并功能
+默认情况下，Open-Falcon未开启告警合并功能。如需开启该功能，请参考: [配置告警合并](https://github.com/open-falcon/doc/wiki/Install-links)
