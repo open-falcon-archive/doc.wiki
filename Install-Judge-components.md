@@ -23,6 +23,13 @@ params:
   - tos: 使用分号分隔的多个手机号
 ```
 
+falcon将这样调用该接口：
+
+```bash
+url=您公司提供的http短信接口
+curl -X POST $url -d "content=xxx&tos=18611112222,18611112223"
+```
+
 邮件发送http接口：
 
 ```bash
@@ -31,6 +38,13 @@ params:
   - content: 邮件内容
   - subject: 邮件标题
   - tos: 使用分号分隔的多个邮件地址
+```
+
+falcon将这样调用该接口：
+
+```bash
+url=您公司提供的http邮件接口
+curl -X POST $url -d "content=xxx&tos=ulric.qin@gmail.com,user@example.com&subject=xxx"
 ```
 
 # sender
