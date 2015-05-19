@@ -114,11 +114,14 @@ cd frame
 # vi config.py
 # 1. 修改DB配置
 # 2. SECRET_KEY设置为一个随机字符串
-# 3. UIC_ADDRESS有两个，internal配置为UIC的内网地址，portal通常是和UIC在一个网段的，内网地址相互访问速度快。external是终端用户通过浏览器访问的UIC地址
+# 3. UIC_ADDRESS有两个，internal配置为UIC的内网地址，portal通常是和UIC在一个网段的，
+#    内网地址相互访问速度快。external是终端用户通过浏览器访问的UIC地址，很重要！
 # 4. UIC_TOKEN先留空
 # 5. 其他配置可以使用默认的
 
 ./control start
+
+portal默认监听在5050端口，浏览器访问即可
 ```
 
 # HBS（Heartbeat Server）
