@@ -99,9 +99,17 @@ token =
 
 # portal
 
-portal是用于配置报警策略的地方，安装方法见README，配置说明如下：
+portal是用于配置报警策略的地方
 
 ```bash
+yum install -y python-virtualenv  # run as root
+
+cd $WORKSPACE/portal/
+$ virtualenv ./env
+
+# use douban pypi
+$ ./env/bin/pip install -r pip_requirements.txt -i http://pypi.douban.com/simple
+
 cd frame
 # vi config.py
 # 1. 修改DB配置
@@ -109,7 +117,8 @@ cd frame
 # 3. UIC_ADDRESS有两个，internal配置为UIC的内网地址，portal通常是和UIC在一个网段的，内网地址相互访问速度快。external是终端用户通过浏览器访问的UIC地址
 # 4. UIC_TOKEN先留空
 # 5. 其他配置可以使用默认的
-# 6. 按照README中所述安装依赖库，启动即可
+
+./control start
 ```
 
 # HBS（Heartbeat Server）
