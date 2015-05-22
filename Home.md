@@ -14,6 +14,9 @@ Open-Falcon，整体可以分为两部分，即绘图组件、告警组件。其
 
 [监控系统的几个数据来源](https://github.com/open-falcon/doc/wiki/Data-Collect)
 
+## 部署实践
+[部署Open-Falon的一些实践经验](https://github.com/open-falcon/doc/wiki/Deploy-Practise)
+
 ## FAQ
 
 - https://github.com/open-falcon/doc/wiki/FAQ
