@@ -136,6 +136,8 @@ mv cfg.example.json cfg.json
 ./control start
 ```
 
+如果先安装的绘图组件又来安装报警组件，那应该已经安装过agent了，hbs启动之后会监听一个http端口，一个rpc端口，agent要和hbs通信，重新去修改agent的配置cfg.json，把heartbeat那项enabled设置为true，并配置上hbs的rpc地址，`./control restart`重启agent，之后agent就可以和hbs心跳了
+
 # judge
 报警判断模块，judge依赖于HBS，所以得先搭建HBS
 
