@@ -97,6 +97,8 @@ canRegister = true
 token =
 ```
 
+默认的UIC用户名和口令：root abc
+
 # portal
 
 portal是用于配置报警策略的地方
