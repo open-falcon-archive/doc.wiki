@@ -95,7 +95,7 @@ dashboard是面向用户的查询界面，在这里，用户可以看到push到g
 
 **Install dependency**
 ```bash
-yum install -y python-virtualenv  # run as root
+yum install -y python-virtualenv mysql-devel  # run as root
 
 cd $WORKSPACE/dashboard/
 virtualenv ./env
