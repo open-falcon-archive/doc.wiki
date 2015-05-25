@@ -164,5 +164,7 @@ mv cfg.example.json cfg.json
 ./control start
 ```
 
+注意，alarm当前的版本，highQueues和lowQueues都不能为空，是个bug，稍候修复。我们可以把event:p0~event:p5配置到highQueues，把event:p6配置到lowQueues
+
 # 告警合并功能
 默认情况下，Open-Falcon未开启告警合并功能。如需开启该功能，请参考: [配置告警合并](https://github.com/open-falcon/doc/wiki/Install-links)
